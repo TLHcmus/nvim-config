@@ -11,6 +11,8 @@ vim.o.sidescrolloff = 10 -- keep 10 columns visible left and right of the cursor
 vim.o.wrap = false -- don't wrap long lines
 vim.o.list = true -- show invisible characters, as defined in listchars
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- tabs, trailing spaces, non-breaking spaces
+vim.o.showmode = false -- the statusline shows the mode instead
+vim.o.laststatus = 3 -- one statusline for the whole screen, not one per window
 
 -- Windows
 vim.o.splitright = true -- open vertical splits to the right
