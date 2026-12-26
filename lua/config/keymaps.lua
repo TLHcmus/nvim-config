@@ -12,3 +12,24 @@ map('n', '<C-l>', '<C-w>l', { desc = 'Go to right window' })
 -- Keep the selection when indenting
 map('x', '<', '<gv', { desc = 'Indent left' })
 map('x', '>', '>gv', { desc = 'Indent right' })
+
+-- Move the selected lines and re-indent them
+map('x', 'J', ":m '>+1<cr>gv=gv", { desc = 'Move selection down', silent = true })
+map('x', 'K', ":m '<-2<cr>gv=gv", { desc = 'Move selection up', silent = true })
+
+-- Keep the cursor centered when jumping (zz centers, zv opens folds)
+map('n', '<C-d>', '<C-d>zz', { desc = 'Scroll half a page down' })
+map('n', '<C-u>', '<C-u>zz', { desc = 'Scroll half a page up' })
+map('n', 'n', 'nzzzv', { desc = 'Next search match' })
+map('n', 'N', 'Nzzzv', { desc = 'Previous search match' })
+
+-- Paste over a selection without losing what was copied
+map('x', 'p', 'P', { desc = 'Paste and keep the copied text' })
+
+-- Delete without copying, e.g. <leader>dd, <leader>dw, or on a selection
+map({ 'n', 'x' }, '<leader>d', '"_d', { desc = 'Delete without copying' })
+
+-- Not mapped in insert mode, where Neovim uses it for LSP signature help
+map({ 'n', 'x' }, '<C-s>', '<cmd>write<cr>', { desc = 'Save file' })
+
+map('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
