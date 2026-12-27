@@ -15,12 +15,8 @@ require('blink.cmp').setup({
         treesitter = { 'lsp' }, -- color suggestions like code
         components = {
           kind_icon = { -- shared icons if available, otherwise blink's own
-            text = function(ctx)
-              return (MiniIcons and MiniIcons.get('lsp', ctx.kind) or ctx.kind_icon) .. ctx.icon_gap
-            end,
-            highlight = function(ctx)
-              return MiniIcons and select(2, MiniIcons.get('lsp', ctx.kind)) or ctx.kind_hl
-            end,
+            text = function(ctx) return (MiniIcons and MiniIcons.get('lsp', ctx.kind) or ctx.kind_icon) .. ctx.icon_gap end,
+            highlight = function(ctx) return MiniIcons and select(2, MiniIcons.get('lsp', ctx.kind)) or ctx.kind_hl end,
           },
         },
       },

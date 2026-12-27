@@ -38,6 +38,7 @@ vim.o.smartcase = true -- ...unless the search contains an uppercase letter
 -- Finding files and command-line completion
 vim.opt.path:append('**') -- let :find search subfolders
 vim.o.wildmode = 'longest:full,full' -- first Tab completes the common part, next Tabs cycle through matches
+-- stylua: ignore
 vim.opt.wildignore:append({ -- skip these when completing file names
   '*/node_modules/*',
   '*.o', '*.obj', -- C and C++

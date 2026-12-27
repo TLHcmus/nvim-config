@@ -2,9 +2,7 @@
 
 -- Use the colorscheme's own colors. Runs again whenever it changes.
 local function set_colors()
-  local function color(group, key)
-    return vim.api.nvim_get_hl(0, { name = group, link = false })[key]
-  end
+  local function color(group, key) return vim.api.nvim_get_hl(0, { name = group, link = false })[key] end
   local active, inactive = color('Identifier', 'fg'), color('CursorLine', 'bg')
   local hl = vim.api.nvim_set_hl
 

@@ -3,6 +3,7 @@
 vim.pack.add({ 'https://github.com/nvim-treesitter/nvim-treesitter' })
 
 -- Installs the missing ones in the background
+-- stylua: ignore
 require('nvim-treesitter').install({
   'astro', 'bash', 'c', 'c_sharp', 'cmake', 'cpp', 'css', 'diff', 'fish', 'gitignore',
   'go', 'graphql', 'html', 'http', 'java', 'javascript', 'jsdoc', 'json', 'lua', 'luadoc',
