@@ -7,7 +7,14 @@ require('kanagawa').setup({
   colors = {
     theme = {
       all = {
-        ui = { bg_gutter = 'none' }, -- same for line numbers and signs
+        ui = {
+          bg_gutter = 'none', -- same for line numbers and signs
+          float = { -- floating windows: a bit darker than the terminal's #282c34
+            bg = '#21252b',
+            bg_border = '#21252b',
+            fg_border = '#938aa9', -- same color as the window titles
+          },
+        },
       },
     },
   },

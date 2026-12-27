@@ -8,7 +8,7 @@ local function set_colors()
   local active, inactive = color('Identifier', 'fg'), color('CursorLine', 'bg')
   local hl = vim.api.nvim_set_hl
 
-  hl(0, 'TabLineSel', { fg = color('NormalFloat', 'bg'), bg = active, bold = true })
+  hl(0, 'TabLineSel', { fg = active, bold = true, reverse = true }) -- text in the background color
   hl(0, 'TabLine', { fg = color('Normal', 'fg'), bg = inactive })
   hl(0, 'TabLineFill', {}) -- transparent
   hl(0, 'TabLineSelEdge', { fg = active })
