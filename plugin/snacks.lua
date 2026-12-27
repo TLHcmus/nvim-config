@@ -53,6 +53,23 @@ map('<leader>sk', 'keymaps', '[S]earch [K]eymaps')
 map('<leader>sr', 'resume', '[S]earch [R]esume (Reopen the Last One)')
 map('<leader><leader>', 'buffers', '[ ] Search Open Buffers')
 
+-- Code navigation, only in files with a language server. One result opens directly, several open the picker.
+vim.api.nvim_create_autocmd('LspAttach', {
+  group = vim.api.nvim_create_augroup('config.lsp_keymaps', { clear = true }),
+  desc = 'Add code navigation keymaps',
+  callback = function(ev)
+    local function goto_map(keys, picker, desc)
+      -- nowait: run gr right away instead of waiting for Neovim's own grn, gra, etc.
+      vim.keymap.set('n', keys, function() Snacks.picker[picker]() end, { buffer = ev.buf, nowait = true, desc = desc })
+    end
+
+    goto_map('gd', 'lsp_definitions', '[G]oto [D]efinition')
+    goto_map('gD', 'lsp_declarations', '[G]oto [D]eclaration')
+    goto_map('gr', 'lsp_references', '[G]oto [R]eferences')
+    goto_map('gi', 'lsp_implementations', '[G]oto [I]mplementation')
+  end,
+})
+
 -- Explorer
 vim.keymap.set('n', '<leader>e', function() Snacks.explorer() end, { desc = 'File [E]xplorer (Floating)' })
 vim.keymap.set('n', '<leader>E', function()

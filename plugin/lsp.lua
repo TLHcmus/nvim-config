@@ -20,5 +20,7 @@ vim.lsp.enable({
   'roslyn_ls', -- C#
 })
 
--- When a line has several problems, show the most serious one first
-vim.diagnostic.config({ severity_sort = true })
+vim.diagnostic.config({
+  severity_sort = true, -- when a line has several problems, show the most serious one first
+  virtual_text = true, -- show the message at the end of the line
+})
