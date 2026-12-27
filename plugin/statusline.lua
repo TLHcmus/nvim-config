@@ -1,10 +1,4 @@
-vim.pack.add({
-  'https://github.com/nvim-mini/mini.icons',
-  'https://github.com/nvim-lualine/lualine.nvim',
-})
-
-require('mini.icons').setup()
-MiniIcons.mock_nvim_web_devicons() -- lualine looks for nvim-web-devicons
+vim.pack.add({ 'https://github.com/nvim-lualine/lualine.nvim' })
 
 -- Follow the colorscheme, but give the middle section the cursor line's background
 -- so the bar stands out. Runs again whenever the colorscheme changes.
