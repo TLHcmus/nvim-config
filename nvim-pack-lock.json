@@ -8,13 +8,13 @@
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
-    "mini.hipatterns": {
-      "rev": "012ae1f3070ad47973d09c730091be2ee4bef09c",
-      "src": "https://github.com/nvim-mini/mini.hipatterns"
-    },
     "mini.icons": {
       "rev": "a1cd71362cf7dbb60dd9cdcfbd3cda9665b2b4a4",
       "src": "https://github.com/nvim-mini/mini.icons"
+    },
+    "nvim-highlight-colors": {
+      "rev": "e4c7af0211866162d999ce0bdd6a029302e19139",
+      "src": "https://github.com/brenoprata10/nvim-highlight-colors"
     },
     "nvim-treesitter": {
       "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
@@ -23,6 +23,10 @@
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",
       "src": "https://github.com/folke/snacks.nvim"
+    },
+    "todo-comments.nvim": {
+      "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
+      "src": "https://github.com/folke/todo-comments.nvim"
     }
   }
 }
