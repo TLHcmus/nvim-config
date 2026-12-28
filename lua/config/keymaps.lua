@@ -38,6 +38,11 @@ map('x', 'p', 'P', { desc = '[P]aste and Keep the Copied Text' })
 -- Delete without copying, e.g. <leader>dd, <leader>dw, or on a selection
 map({ 'n', 'x' }, '<leader>d', '"_d', { desc = '[D]elete Without Copying' })
 
+-- Change text or delete one character without copying it. Plain d, and x on a selection, still cut.
+map({ 'n', 'x' }, 'c', '"_c', { desc = '[C]hange Without Copying' })
+map({ 'n', 'x' }, 'C', '"_C', { desc = '[C]hange to End of Line Without Copying' })
+map('n', 'x', '"_x', { desc = 'Delete Character Without Copying' })
+
 -- Not mapped in insert mode, where Neovim uses it for LSP signature help
 map({ 'n', 'x' }, '<C-s>', '<cmd>write<cr>', { desc = '[S]ave File' })
 
