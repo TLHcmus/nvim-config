@@ -13,6 +13,22 @@ require('render-markdown').setup({
   },
 })
 
+-- Fix two problems with the split preview: using it inside the preview opened a second one instead of
+-- closing it, and it failed if the preview had been closed without the plugin noticing.
+-- There is no public way to do this, so it uses the plugin's internals.
+local split_preview = require('render-markdown.core.preview')
+local toggle_split_preview = split_preview.open
+function split_preview.open(buf)
+  buf = buf or vim.api.nvim_get_current_buf()
+  buf = split_preview.get(buf) or buf -- inside the preview, use the file it shows
+  local shown = split_preview.buffers[buf]
+  if shown and not vim.api.nvim_buf_is_valid(shown) then
+    split_preview.buffers[buf] = nil
+    vim.api.nvim_clear_autocmds({ group = split_preview.group, buffer = buf })
+  end
+  toggle_split_preview(buf)
+end
+
 -- Runs a small web server that only this computer can reach, until toggled off or Neovim closes
 local function toggle_browser_preview()
   local preview = require('livepreview')
