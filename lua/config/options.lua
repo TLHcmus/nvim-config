@@ -5,7 +5,7 @@ vim.g.maplocalleader = ' ' -- prefix for filetype-specific keymaps
 -- UI
 vim.o.number = true -- show line numbers
 vim.o.cursorline = true -- highlight the line the cursor is on
-vim.o.signcolumn = 'yes' -- always show the sign column, so text doesn't shift
+vim.o.signcolumn = 'yes:2' -- always show it, with room for a git mark and an error on the same line
 vim.o.scrolloff = 10 -- keep 10 lines visible above and below the cursor
 vim.o.sidescrolloff = 10 -- keep 10 columns visible left and right of the cursor
 vim.o.wrap = false -- don't wrap long lines
