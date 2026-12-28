@@ -23,6 +23,9 @@ end
 -- The first one that is installed and fits the project. Without any, the file is left alone.
 local web = { 'vite_plus', 'oxfmt', 'prettierd', 'prettier', stop_after_first = true, lsp_format = 'never' }
 
+-- Starting a program for the first time can take over a second on Windows
+local timeout_ms = vim.fn.has('win32') == 1 and 3000 or 1000
+
 require('conform').setup({
   formatters_by_ft = {
     javascript = web,
@@ -57,7 +60,7 @@ require('conform').setup({
   notify_no_formatters = false, -- no message in projects without formatting rules
   format_on_save = function(buf)
     if not vim.b[buf].disable_formatting then
-      return { timeout_ms = 1000 }
+      return { timeout_ms = timeout_ms }
     end
   end,
 })
