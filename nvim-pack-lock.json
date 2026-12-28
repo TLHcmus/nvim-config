@@ -5,6 +5,11 @@
       "src": "https://github.com/saghen/blink.cmp",
       "version": "1.0.0 - 2.0.0"
     },
+    "codediff.nvim": {
+      "rev": "5e9cbc13c5b542813a43217cb2d8d4cd30854899",
+      "src": "https://github.com/esmuellert/codediff.nvim",
+      "version": "4.0.0 - 5.0.0"
+    },
     "conform.nvim": {
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
