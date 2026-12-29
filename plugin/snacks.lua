@@ -38,6 +38,10 @@ require('snacks').setup({
         },
       },
     },
+    win = { -- toggle hidden files with Alt-. because herdr uses Alt-h to switch tabs
+      input = { keys = { ['<a-h>'] = false, ['<a-.>'] = { 'toggle_hidden', mode = { 'i', 'n' } } } },
+      list = { keys = { ['<a-h>'] = false, ['<a-.>'] = 'toggle_hidden' } },
+    },
   },
 })
 
