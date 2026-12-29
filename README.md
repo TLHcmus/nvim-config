@@ -66,6 +66,7 @@ Start `nvim` and answer `y` when it asks to install the plugins. Parsers, langua
 | `gd` / `gD` | Go to definition / declaration |
 | `gr` | Go to references |
 | `gi` | Go to implementation |
+| `<leader>cd` | Show the full error or warning. Press again to move into the popup, then `q` to close it |
 | `:ToggleFormatter` | Turn format on save on or off for this file |
 
 ### Git

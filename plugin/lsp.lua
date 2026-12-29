@@ -24,3 +24,6 @@ vim.diagnostic.config({
   severity_sort = true, -- when a line has several problems, show the most serious one first
   virtual_text = true, -- show the message at the end of the line
 })
+
+-- Press twice to move into the popup, then q to close it
+vim.keymap.set('n', '<leader>cd', vim.diagnostic.open_float, { desc = '[C]ode [D]iagnostic (Show Full Message)' })
