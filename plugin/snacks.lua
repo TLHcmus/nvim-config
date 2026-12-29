@@ -45,6 +45,29 @@ require('snacks').setup({
   },
 })
 
+-- Workaround for two snacks bugs when leaving the explorer while a search is active.
+-- 1. Clearing the search fails if the search box is hidden (auto_hide), because its buffer is gone.
+local input = require('snacks.picker.core.input')
+local input_set = input.set
+function input:set(pattern, search)
+  if self.win:valid() then return input_set(self, pattern, search) end
+  self.filter.pattern = pattern or self.filter.pattern -- the search box shows this when it opens again
+  self.filter.search = search or self.filter.search
+end
+
+-- 2. Following the current file clears the search, but also jumps back to the explorer.
+local explorer = require('snacks.explorer.actions')
+local explorer_update = explorer.update
+function explorer.update(picker, opts)
+  local filter = picker.input.filter
+  if filter.meta.searching and not picker:is_focused() then
+    picker.input:set('', '')
+    filter.meta.searching = false -- already cleared, so snacks doesn't do it and move the focus
+    opts = vim.tbl_extend('force', opts or {}, { refresh = true })
+  end
+  return explorer_update(picker, opts)
+end
+
 -- Picker
 local function map(keys, picker, desc)
   vim.keymap.set('n', keys, function() Snacks.picker[picker]() end, { desc = desc })
