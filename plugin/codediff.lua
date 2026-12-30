@@ -9,6 +9,9 @@ require('codediff').setup({
     view_mode = 'tree', -- press i to switch to a flat list
     line_stats = { enabled = true, count_untracked = true }, -- show added and removed lines, also for new files
   },
+  keymaps = {
+    view = { stage_hunk = false, discard_hunk = false }, -- gitsigns has the same keys, so leave them to it
+  },
 })
 
 -- Stage the selected files, or unstage them if they are all staged
