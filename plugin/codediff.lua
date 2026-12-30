@@ -129,3 +129,4 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.keymap.set('n', '<leader>gs', '<cmd>CodeDiff<cr>', { desc = '[G]it [S]tatus (Review Changes)' })
+vim.keymap.set('n', '<leader>gl', '<cmd>CodeDiff history<cr>', { desc = '[G]it [L]og (Review Commits)' })

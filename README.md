@@ -74,6 +74,7 @@ Start `nvim` and answer `y` when it asks to install the plugins. Parsers, langua
 | Keys | Action |
 |---|---|
 | `<leader>gs` | Review all changed files |
+| `<leader>gl` | Browse past commits and their changes |
 | `]c` / `[c` | Next / previous hunk |
 | `<leader>hp` | Preview hunk |
 | `<leader>hs` / `<leader>hS` | Stage hunk / whole file |
