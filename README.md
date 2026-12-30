@@ -81,7 +81,7 @@ Start `nvim` and answer `y` when it asks to install the plugins. Parsers, langua
 | `<leader>hb` / `<leader>hB` | Blame line / whole file |
 | `<leader>hd` | Compare with the old version, side by side |
 
-In the review tree, `-` stages or unstages a file, a folder or a selection, `S` and `U` do it for all files, and `g?` shows the other keys.
+In the review tree, `-` stages or unstages a file, a folder or a selection, `S` and `U` do it for all files, `X` discards the unstaged changes of a file, a folder or a selection, and `g?` shows the other keys.
 
 ### Editing and windows
 
