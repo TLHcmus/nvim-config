@@ -77,7 +77,7 @@ Start `nvim` and answer `y` when it asks to install the plugins. Parsers, langua
 | `]c` / `[c` | Next / previous hunk |
 | `<leader>hp` | Preview hunk |
 | `<leader>hs` / `<leader>hS` | Stage hunk / whole file |
-| `<leader>hr` | Discard hunk |
+| `<leader>hr` / `<leader>hR` | Discard hunk / all changes in the file |
 | `<leader>hb` / `<leader>hB` | Blame line / whole file |
 | `<leader>hd` | Compare with the old version, side by side |
 

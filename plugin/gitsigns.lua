@@ -40,6 +40,7 @@ gitsigns.setup({
     map('n', '<leader>hS', gitsigns.stage_buffer, '[H]unk [S]tage Whole File')
     map('n', '<leader>hr', gitsigns.reset_hunk, '[H]unk [R]eset (Discard the Change)')
     map('x', '<leader>hr', function() gitsigns.reset_hunk(selected_lines()) end, '[H]unk [R]eset Selected Lines')
+    map('n', '<leader>hR', gitsigns.reset_buffer, '[H]unk [R]eset Whole File')
     map('n', '<leader>hb', function() gitsigns.blame_line({ full = true }) end, '[H]unk [B]lame Line')
     map('n', '<leader>hB', blame_file, '[H]unk [B]lame Whole File')
     map('n', '<leader>hd', gitsigns.diffthis, '[H]unk [D]iff (Old and New Side by Side)')
