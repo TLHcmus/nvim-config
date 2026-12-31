@@ -18,7 +18,19 @@ vim.lsp.enable({
   'cssls',
   'tailwindcss', -- only in projects that use Tailwind
   'roslyn_ls', -- C#
+  'html',
+  'jsonls',
+  'yamlls', -- also Docker Compose files
+  'dockerls', -- Dockerfiles
+  'tombi', -- TOML
+  'bashls', -- sh and bash, not zsh
+  'postgres_lsp', -- all .sql files
 })
+
+-- Needs PowerShell itself, which Linux and macOS usually don't have
+if vim.fn.executable('pwsh') == 1 or vim.fn.executable('powershell') == 1 then
+  vim.lsp.enable('powershell_es')
+end
 
 vim.diagnostic.config({
   severity_sort = true, -- when a line has several problems, show the most serious one first

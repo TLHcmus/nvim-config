@@ -3,7 +3,7 @@
 A small Neovim setup for web, C# and Lua development, built on Neovim's own plugin manager, `vim.pack`.
 
 - **Search and file explorer** in floating windows, with [snacks.nvim](https://github.com/folke/snacks.nvim)
-- **Language servers** for JavaScript, TypeScript, CSS, Tailwind CSS, C# and Lua, plus ESLint and Oxlint
+- **Language servers** for JavaScript, TypeScript, HTML, CSS, Tailwind CSS, JSON, YAML, TOML, Dockerfiles, C#, Lua, shell scripts, PostgreSQL and PowerShell, plus ESLint and Oxlint
 - **Completion** with [blink.cmp](https://github.com/saghen/blink.cmp)
 - **Format on save** that follows each project's own rules, with [conform.nvim](https://github.com/stevearc/conform.nvim)
 - **Git review**: change marks and blame with [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim), and a tree of changed files with side-by-side diffs with [codediff.nvim](https://github.com/esmuellert/codediff.nvim)
@@ -21,6 +21,7 @@ A small Neovim setup for web, C# and Lua development, built on Neovim's own plug
 | [ripgrep](https://github.com/BurntSushi/ripgrep) and [fd](https://github.com/sharkdp/fd) | Searching text and files |
 | Node.js with npm | Most language servers and formatters |
 | .NET SDK | The C# language server (optional) |
+| PowerShell | The PowerShell language server (optional) |
 | A [Nerd Font](https://www.nerdfonts.com) | Icons |
 
 ## Installation
@@ -126,4 +127,6 @@ In the review tree, `-` stages or unstages a file, a folder or a selection, `S` 
 
 ## Formatting
 
-Web files (JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML) are only formatted if the project has an oxfmt or Prettier config, or an `.editorconfig`. Lua and shell files are always formatted, and other languages use their language server if it supports formatting.
+Web files (JavaScript, TypeScript, JSON, CSS, HTML, Markdown, YAML) are only formatted if the project has an oxfmt or Prettier config, or an `.editorconfig`. Lua, shell and SQL files are always formatted, and other languages, such as C#, PowerShell, TOML and Dockerfiles, use their language server if it supports formatting.
+
+SQL is formatted as PostgreSQL. For another database, add a `.sql-formatter.json` to the project, e.g. `{ "language": "mysql" }`.

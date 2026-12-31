@@ -16,6 +16,18 @@ require('mason-tool-installer').setup({
     'css-lsp',
     'tailwindcss-language-server',
     'roslyn-language-server', -- C#, needs .NET
+    'html-lsp',
+    'json-lsp',
+    'yaml-language-server',
+    'bash-language-server',
+    'shellcheck', -- finds mistakes in shell scripts, run by bash-language-server
+    'postgres-language-server',
+    'dockerfile-language-server', -- also formats
+    'tombi', -- TOML, also formats
+    {
+      'powershell-editor-services', -- also formats
+      condition = function() return vim.fn.executable('pwsh') == 1 or vim.fn.executable('powershell') == 1 end,
+    },
 
     -- Formatters, used in plugin/formatting.lua
     'oxfmt',
@@ -23,6 +35,7 @@ require('mason-tool-installer').setup({
     'prettier',
     'stylua',
     'shfmt',
+    'sql-formatter',
   },
   auto_update = false,
   run_on_start = true,

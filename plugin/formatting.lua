@@ -44,6 +44,8 @@ require('conform').setup({
     lua = { 'stylua' },
     sh = { 'shfmt' },
     bash = { 'shfmt' },
+    zsh = { 'shfmt' },
+    sql = { 'sql_formatter' },
   },
   formatters = {
     vite_plus = {
@@ -55,8 +57,13 @@ require('conform').setup({
     oxfmt = { condition = uses_oxfmt },
     prettierd = { condition = uses_prettier },
     prettier = { condition = uses_prettier },
+    -- A project can choose another database or style in .sql-formatter.json, searched from the file's folder up
+    sql_formatter = {
+      args = { '--language', 'postgresql' },
+      cwd = function(_, ctx) return ctx.dirname end,
+    },
   },
-  default_format_opts = { lsp_format = 'fallback' }, -- other languages, e.g. C#, use their language server
+  default_format_opts = { lsp_format = 'fallback' }, -- other languages, e.g. C# and PowerShell, use their language server
   notify_no_formatters = false, -- no message in projects without formatting rules
   format_on_save = function(buf)
     if not vim.b[buf].disable_formatting then
