@@ -10,7 +10,8 @@ vim.o.scrolloff = 10 -- keep 10 lines visible above and below the cursor
 vim.o.sidescrolloff = 10 -- keep 10 columns visible left and right of the cursor
 vim.o.wrap = false -- don't wrap long lines
 vim.o.list = true -- show invisible characters, as defined in listchars
-vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- tabs, trailing spaces, non-breaking spaces
+-- Tabs, trailing spaces, non-breaking spaces. Tabs used as indentation stay blank: indent guides are drawn there
+vim.opt.listchars = { tab = '» ', leadtab = '  ', trail = '·', nbsp = '␣' }
 vim.o.showmode = false -- the statusline shows the mode instead
 vim.o.laststatus = 3 -- one statusline for the whole screen, not one per window
 vim.o.title = true -- show the current file in the terminal's window title

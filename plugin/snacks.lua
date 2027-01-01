@@ -4,6 +4,15 @@ vim.pack.add({ 'https://github.com/folke/snacks.nvim' })
 
 require('snacks').setup({
   explorer = { enabled = true }, -- file explorer, also opens for `nvim .`
+  indent = { -- a thin line at each indent level, for tabs and spaces alike
+    enabled = true,
+    scope = { -- highlight the line of the block the cursor is in
+      enabled = true,
+      cursor = false, -- always the innermost block, whatever column the cursor is on
+      treesitter = { enabled = false }, -- go by indentation: by syntax, a method with an annotation isn't highlighted
+    },
+    animate = { enabled = false }, -- move the highlight right away
+  },
   picker = { -- fuzzy finder, uses ripgrep and fd
     enabled = true,
     sources = {
