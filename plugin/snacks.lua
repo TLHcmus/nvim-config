@@ -113,5 +113,6 @@ vim.keymap.set('n', '<leader>E', function()
     layout = { preset = 'sidebar', preview = false },
     auto_close = false, -- stay open while editing
     jump = { close = false },
+    win = { list = { keys = { ['<CR>'] = { { 'confirm', 'focus_list' } } } } }, -- Enter opens the file but stays here
   })
 end, { desc = 'File [E]xplorer (Sidebar)' })
